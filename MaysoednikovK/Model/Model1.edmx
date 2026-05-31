@@ -1,0 +1,625 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Хранилище TechAccountingDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="MEquipment">
+          <Key>
+            <PropertyRef Name="EquipmentID" />
+          </Key>
+          <Property Name="EquipmentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StateNumber" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="ModelID" Type="int" />
+          <Property Name="FactoryNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ManufactureYear" Type="int" Nullable="false" />
+          <Property Name="PurchaseDate" Type="date" Nullable="false" />
+          <Property Name="InitialHours" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="InitialMileage" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="CurrentHours" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="CurrentMileage" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="StatusID" Type="int" />
+          <Property Name="CreatedAt" Type="datetime" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="IsActive" Type="bit" />
+        </EntityType>
+        <EntityType Name="MEquipmentModels">
+          <Key>
+            <PropertyRef Name="ModelID" />
+          </Key>
+          <Property Name="ModelID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ModelName" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="TypeID" Type="int" />
+        </EntityType>
+        <EntityType Name="MEquipmentStatuses">
+          <Key>
+            <PropertyRef Name="StatusID" />
+          </Key>
+          <Property Name="StatusID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StatusName" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MEquipmentTypes">
+          <Key>
+            <PropertyRef Name="TypeID" />
+          </Key>
+          <Property Name="TypeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TypeName" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MFuelRecords">
+          <Key>
+            <PropertyRef Name="FuelRecordID" />
+          </Key>
+          <Property Name="FuelRecordID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EquipmentID" Type="int" />
+          <Property Name="FuelDate" Type="date" Nullable="false" />
+          <Property Name="FuelTypeID" Type="int" />
+          <Property Name="Amount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Cost" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="OperatorID" Type="int" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="MFuelTypes">
+          <Key>
+            <PropertyRef Name="FuelTypeID" />
+          </Key>
+          <Property Name="FuelTypeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FuelTypeName" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MMaintenance">
+          <Key>
+            <PropertyRef Name="MaintenanceID" />
+          </Key>
+          <Property Name="MaintenanceID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EquipmentID" Type="int" />
+          <Property Name="MaintenanceDate" Type="date" Nullable="false" />
+          <Property Name="MaintenanceType" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CurrentHoursAtMaintenance" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="CurrentMileageAtMaintenance" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="NextMaintenanceHours" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="NextMaintenanceMileage" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="Cost" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="MRepairs">
+          <Key>
+            <PropertyRef Name="RepairID" />
+          </Key>
+          <Property Name="RepairID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EquipmentID" Type="int" />
+          <Property Name="RepairDate" Type="date" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Cost" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="OperatorID" Type="int" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="MUsers">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Position" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Username" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="PasswordHash" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Role" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime" />
+          <Property Name="IsActive" Type="bit" />
+        </EntityType>
+        <Association Name="FK__MEquipmen__Model__1BC821DD">
+          <End Role="MEquipmentModels" Type="Self.MEquipmentModels" Multiplicity="0..1" />
+          <End Role="MEquipment" Type="Self.MEquipment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEquipmentModels">
+              <PropertyRef Name="ModelID" />
+            </Principal>
+            <Dependent Role="MEquipment">
+              <PropertyRef Name="ModelID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MEquipmen__Statu__208CD6FA">
+          <End Role="MEquipmentStatuses" Type="Self.MEquipmentStatuses" Multiplicity="0..1" />
+          <End Role="MEquipment" Type="Self.MEquipment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEquipmentStatuses">
+              <PropertyRef Name="StatusID" />
+            </Principal>
+            <Dependent Role="MEquipment">
+              <PropertyRef Name="StatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MEquipmen__TypeI__151B244E">
+          <End Role="MEquipmentTypes" Type="Self.MEquipmentTypes" Multiplicity="0..1" />
+          <End Role="MEquipmentModels" Type="Self.MEquipmentModels" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEquipmentTypes">
+              <PropertyRef Name="TypeID" />
+            </Principal>
+            <Dependent Role="MEquipmentModels">
+              <PropertyRef Name="TypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MFuelReco__Equip__282DF8C2">
+          <End Role="MEquipment" Type="Self.MEquipment" Multiplicity="0..1" />
+          <End Role="MFuelRecords" Type="Self.MFuelRecords" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEquipment">
+              <PropertyRef Name="EquipmentID" />
+            </Principal>
+            <Dependent Role="MFuelRecords">
+              <PropertyRef Name="EquipmentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MFuelReco__FuelT__29221CFB">
+          <End Role="MFuelTypes" Type="Self.MFuelTypes" Multiplicity="0..1" />
+          <End Role="MFuelRecords" Type="Self.MFuelRecords" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MFuelTypes">
+              <PropertyRef Name="FuelTypeID" />
+            </Principal>
+            <Dependent Role="MFuelRecords">
+              <PropertyRef Name="FuelTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MMaintena__Equip__30C33EC3">
+          <End Role="MEquipment" Type="Self.MEquipment" Multiplicity="0..1" />
+          <End Role="MMaintenance" Type="Self.MMaintenance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEquipment">
+              <PropertyRef Name="EquipmentID" />
+            </Principal>
+            <Dependent Role="MMaintenance">
+              <PropertyRef Name="EquipmentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MRepairs__Equipm__2CF2ADDF">
+          <End Role="MEquipment" Type="Self.MEquipment" Multiplicity="0..1" />
+          <End Role="MRepairs" Type="Self.MRepairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEquipment">
+              <PropertyRef Name="EquipmentID" />
+            </Principal>
+            <Dependent Role="MRepairs">
+              <PropertyRef Name="EquipmentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище TechAccountingDBModelContainer">
+          <EntitySet Name="MEquipment" EntityType="Self.MEquipment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MEquipmentModels" EntityType="Self.MEquipmentModels" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MEquipmentStatuses" EntityType="Self.MEquipmentStatuses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MEquipmentTypes" EntityType="Self.MEquipmentTypes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MFuelRecords" EntityType="Self.MFuelRecords" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MFuelTypes" EntityType="Self.MFuelTypes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MMaintenance" EntityType="Self.MMaintenance" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MRepairs" EntityType="Self.MRepairs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MUsers" EntityType="Self.MUsers" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__MEquipmen__Model__1BC821DD" Association="Self.FK__MEquipmen__Model__1BC821DD">
+            <End Role="MEquipmentModels" EntitySet="MEquipmentModels" />
+            <End Role="MEquipment" EntitySet="MEquipment" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MEquipmen__Statu__208CD6FA" Association="Self.FK__MEquipmen__Statu__208CD6FA">
+            <End Role="MEquipmentStatuses" EntitySet="MEquipmentStatuses" />
+            <End Role="MEquipment" EntitySet="MEquipment" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MEquipmen__TypeI__151B244E" Association="Self.FK__MEquipmen__TypeI__151B244E">
+            <End Role="MEquipmentTypes" EntitySet="MEquipmentTypes" />
+            <End Role="MEquipmentModels" EntitySet="MEquipmentModels" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MFuelReco__Equip__282DF8C2" Association="Self.FK__MFuelReco__Equip__282DF8C2">
+            <End Role="MEquipment" EntitySet="MEquipment" />
+            <End Role="MFuelRecords" EntitySet="MFuelRecords" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MFuelReco__FuelT__29221CFB" Association="Self.FK__MFuelReco__FuelT__29221CFB">
+            <End Role="MFuelTypes" EntitySet="MFuelTypes" />
+            <End Role="MFuelRecords" EntitySet="MFuelRecords" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MMaintena__Equip__30C33EC3" Association="Self.FK__MMaintena__Equip__30C33EC3">
+            <End Role="MEquipment" EntitySet="MEquipment" />
+            <End Role="MMaintenance" EntitySet="MMaintenance" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MRepairs__Equipm__2CF2ADDF" Association="Self.FK__MRepairs__Equipm__2CF2ADDF">
+            <End Role="MEquipment" EntitySet="MEquipment" />
+            <End Role="MRepairs" EntitySet="MRepairs" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="TechAccountingDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="TechAccountingDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="MEquipment" EntityType="TechAccountingDBModel.MEquipment" />
+          <EntitySet Name="MEquipmentModels" EntityType="TechAccountingDBModel.MEquipmentModels" />
+          <EntitySet Name="MEquipmentStatuses" EntityType="TechAccountingDBModel.MEquipmentStatuses" />
+          <EntitySet Name="MEquipmentTypes" EntityType="TechAccountingDBModel.MEquipmentTypes" />
+          <EntitySet Name="MFuelRecords" EntityType="TechAccountingDBModel.MFuelRecords" />
+          <EntitySet Name="MFuelTypes" EntityType="TechAccountingDBModel.MFuelTypes" />
+          <EntitySet Name="MMaintenance" EntityType="TechAccountingDBModel.MMaintenance" />
+          <EntitySet Name="MRepairs" EntityType="TechAccountingDBModel.MRepairs" />
+          <EntitySet Name="MUsers" EntityType="TechAccountingDBModel.MUsers" />
+          <AssociationSet Name="FK__MEquipmen__Model__1BC821DD" Association="TechAccountingDBModel.FK__MEquipmen__Model__1BC821DD">
+            <End Role="MEquipmentModels" EntitySet="MEquipmentModels" />
+            <End Role="MEquipment" EntitySet="MEquipment" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MEquipmen__Statu__208CD6FA" Association="TechAccountingDBModel.FK__MEquipmen__Statu__208CD6FA">
+            <End Role="MEquipmentStatuses" EntitySet="MEquipmentStatuses" />
+            <End Role="MEquipment" EntitySet="MEquipment" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MFuelReco__Equip__282DF8C2" Association="TechAccountingDBModel.FK__MFuelReco__Equip__282DF8C2">
+            <End Role="MEquipment" EntitySet="MEquipment" />
+            <End Role="MFuelRecords" EntitySet="MFuelRecords" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MMaintena__Equip__30C33EC3" Association="TechAccountingDBModel.FK__MMaintena__Equip__30C33EC3">
+            <End Role="MEquipment" EntitySet="MEquipment" />
+            <End Role="MMaintenance" EntitySet="MMaintenance" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MRepairs__Equipm__2CF2ADDF" Association="TechAccountingDBModel.FK__MRepairs__Equipm__2CF2ADDF">
+            <End Role="MEquipment" EntitySet="MEquipment" />
+            <End Role="MRepairs" EntitySet="MRepairs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MEquipmen__TypeI__151B244E" Association="TechAccountingDBModel.FK__MEquipmen__TypeI__151B244E">
+            <End Role="MEquipmentTypes" EntitySet="MEquipmentTypes" />
+            <End Role="MEquipmentModels" EntitySet="MEquipmentModels" />
+          </AssociationSet>
+          <AssociationSet Name="FK__MFuelReco__FuelT__29221CFB" Association="TechAccountingDBModel.FK__MFuelReco__FuelT__29221CFB">
+            <End Role="MFuelTypes" EntitySet="MFuelTypes" />
+            <End Role="MFuelRecords" EntitySet="MFuelRecords" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="MEquipment">
+          <Key>
+            <PropertyRef Name="EquipmentID" />
+          </Key>
+          <Property Name="EquipmentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StateNumber" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ModelID" Type="Int32" />
+          <Property Name="FactoryNumber" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ManufactureYear" Type="Int32" Nullable="false" />
+          <Property Name="PurchaseDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="InitialHours" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="InitialMileage" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="CurrentHours" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="CurrentMileage" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="StatusID" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="IsActive" Type="Boolean" />
+          <NavigationProperty Name="MEquipmentModels" Relationship="TechAccountingDBModel.FK__MEquipmen__Model__1BC821DD" FromRole="MEquipment" ToRole="MEquipmentModels" />
+          <NavigationProperty Name="MEquipmentStatuses" Relationship="TechAccountingDBModel.FK__MEquipmen__Statu__208CD6FA" FromRole="MEquipment" ToRole="MEquipmentStatuses" />
+          <NavigationProperty Name="MFuelRecords" Relationship="TechAccountingDBModel.FK__MFuelReco__Equip__282DF8C2" FromRole="MEquipment" ToRole="MFuelRecords" />
+          <NavigationProperty Name="MMaintenance" Relationship="TechAccountingDBModel.FK__MMaintena__Equip__30C33EC3" FromRole="MEquipment" ToRole="MMaintenance" />
+          <NavigationProperty Name="MRepairs" Relationship="TechAccountingDBModel.FK__MRepairs__Equipm__2CF2ADDF" FromRole="MEquipment" ToRole="MRepairs" />
+        </EntityType>
+        <EntityType Name="MEquipmentModels">
+          <Key>
+            <PropertyRef Name="ModelID" />
+          </Key>
+          <Property Name="ModelID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ModelName" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="TypeID" Type="Int32" />
+          <NavigationProperty Name="MEquipment" Relationship="TechAccountingDBModel.FK__MEquipmen__Model__1BC821DD" FromRole="MEquipmentModels" ToRole="MEquipment" />
+          <NavigationProperty Name="MEquipmentTypes" Relationship="TechAccountingDBModel.FK__MEquipmen__TypeI__151B244E" FromRole="MEquipmentModels" ToRole="MEquipmentTypes" />
+        </EntityType>
+        <EntityType Name="MEquipmentStatuses">
+          <Key>
+            <PropertyRef Name="StatusID" />
+          </Key>
+          <Property Name="StatusID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StatusName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="MEquipment" Relationship="TechAccountingDBModel.FK__MEquipmen__Statu__208CD6FA" FromRole="MEquipmentStatuses" ToRole="MEquipment" />
+        </EntityType>
+        <EntityType Name="MEquipmentTypes">
+          <Key>
+            <PropertyRef Name="TypeID" />
+          </Key>
+          <Property Name="TypeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TypeName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="MEquipmentModels" Relationship="TechAccountingDBModel.FK__MEquipmen__TypeI__151B244E" FromRole="MEquipmentTypes" ToRole="MEquipmentModels" />
+        </EntityType>
+        <EntityType Name="MFuelRecords">
+          <Key>
+            <PropertyRef Name="FuelRecordID" />
+          </Key>
+          <Property Name="FuelRecordID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EquipmentID" Type="Int32" />
+          <Property Name="FuelDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="FuelTypeID" Type="Int32" />
+          <Property Name="Amount" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="Cost" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="OperatorID" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="MEquipment" Relationship="TechAccountingDBModel.FK__MFuelReco__Equip__282DF8C2" FromRole="MFuelRecords" ToRole="MEquipment" />
+          <NavigationProperty Name="MFuelTypes" Relationship="TechAccountingDBModel.FK__MFuelReco__FuelT__29221CFB" FromRole="MFuelRecords" ToRole="MFuelTypes" />
+        </EntityType>
+        <EntityType Name="MFuelTypes">
+          <Key>
+            <PropertyRef Name="FuelTypeID" />
+          </Key>
+          <Property Name="FuelTypeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FuelTypeName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="MFuelRecords" Relationship="TechAccountingDBModel.FK__MFuelReco__FuelT__29221CFB" FromRole="MFuelTypes" ToRole="MFuelRecords" />
+        </EntityType>
+        <EntityType Name="MMaintenance">
+          <Key>
+            <PropertyRef Name="MaintenanceID" />
+          </Key>
+          <Property Name="MaintenanceID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EquipmentID" Type="Int32" />
+          <Property Name="MaintenanceDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="MaintenanceType" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CurrentHoursAtMaintenance" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="CurrentMileageAtMaintenance" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="NextMaintenanceHours" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="NextMaintenanceMileage" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Cost" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="MEquipment" Relationship="TechAccountingDBModel.FK__MMaintena__Equip__30C33EC3" FromRole="MMaintenance" ToRole="MEquipment" />
+        </EntityType>
+        <EntityType Name="MRepairs">
+          <Key>
+            <PropertyRef Name="RepairID" />
+          </Key>
+          <Property Name="RepairID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EquipmentID" Type="Int32" />
+          <Property Name="RepairDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Cost" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="OperatorID" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="MEquipment" Relationship="TechAccountingDBModel.FK__MRepairs__Equipm__2CF2ADDF" FromRole="MRepairs" ToRole="MEquipment" />
+        </EntityType>
+        <EntityType Name="MUsers">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Position" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Username" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PasswordHash" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Role" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <Property Name="IsActive" Type="Boolean" />
+        </EntityType>
+        <Association Name="FK__MEquipmen__Model__1BC821DD">
+          <End Type="TechAccountingDBModel.MEquipmentModels" Role="MEquipmentModels" Multiplicity="0..1" />
+          <End Type="TechAccountingDBModel.MEquipment" Role="MEquipment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEquipmentModels">
+              <PropertyRef Name="ModelID" />
+            </Principal>
+            <Dependent Role="MEquipment">
+              <PropertyRef Name="ModelID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MEquipmen__Statu__208CD6FA">
+          <End Type="TechAccountingDBModel.MEquipmentStatuses" Role="MEquipmentStatuses" Multiplicity="0..1" />
+          <End Type="TechAccountingDBModel.MEquipment" Role="MEquipment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEquipmentStatuses">
+              <PropertyRef Name="StatusID" />
+            </Principal>
+            <Dependent Role="MEquipment">
+              <PropertyRef Name="StatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MFuelReco__Equip__282DF8C2">
+          <End Type="TechAccountingDBModel.MEquipment" Role="MEquipment" Multiplicity="0..1" />
+          <End Type="TechAccountingDBModel.MFuelRecords" Role="MFuelRecords" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEquipment">
+              <PropertyRef Name="EquipmentID" />
+            </Principal>
+            <Dependent Role="MFuelRecords">
+              <PropertyRef Name="EquipmentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MMaintena__Equip__30C33EC3">
+          <End Type="TechAccountingDBModel.MEquipment" Role="MEquipment" Multiplicity="0..1" />
+          <End Type="TechAccountingDBModel.MMaintenance" Role="MMaintenance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEquipment">
+              <PropertyRef Name="EquipmentID" />
+            </Principal>
+            <Dependent Role="MMaintenance">
+              <PropertyRef Name="EquipmentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MRepairs__Equipm__2CF2ADDF">
+          <End Type="TechAccountingDBModel.MEquipment" Role="MEquipment" Multiplicity="0..1" />
+          <End Type="TechAccountingDBModel.MRepairs" Role="MRepairs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEquipment">
+              <PropertyRef Name="EquipmentID" />
+            </Principal>
+            <Dependent Role="MRepairs">
+              <PropertyRef Name="EquipmentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MEquipmen__TypeI__151B244E">
+          <End Type="TechAccountingDBModel.MEquipmentTypes" Role="MEquipmentTypes" Multiplicity="0..1" />
+          <End Type="TechAccountingDBModel.MEquipmentModels" Role="MEquipmentModels" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEquipmentTypes">
+              <PropertyRef Name="TypeID" />
+            </Principal>
+            <Dependent Role="MEquipmentModels">
+              <PropertyRef Name="TypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__MFuelReco__FuelT__29221CFB">
+          <End Type="TechAccountingDBModel.MFuelTypes" Role="MFuelTypes" Multiplicity="0..1" />
+          <End Type="TechAccountingDBModel.MFuelRecords" Role="MFuelRecords" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MFuelTypes">
+              <PropertyRef Name="FuelTypeID" />
+            </Principal>
+            <Dependent Role="MFuelRecords">
+              <PropertyRef Name="FuelTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище TechAccountingDBModelContainer" CdmEntityContainer="TechAccountingDBEntities">
+          <EntitySetMapping Name="MEquipment">
+            <EntityTypeMapping TypeName="TechAccountingDBModel.MEquipment">
+              <MappingFragment StoreEntitySet="MEquipment">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="CurrentMileage" ColumnName="CurrentMileage" />
+                <ScalarProperty Name="CurrentHours" ColumnName="CurrentHours" />
+                <ScalarProperty Name="InitialMileage" ColumnName="InitialMileage" />
+                <ScalarProperty Name="InitialHours" ColumnName="InitialHours" />
+                <ScalarProperty Name="PurchaseDate" ColumnName="PurchaseDate" />
+                <ScalarProperty Name="ManufactureYear" ColumnName="ManufactureYear" />
+                <ScalarProperty Name="FactoryNumber" ColumnName="FactoryNumber" />
+                <ScalarProperty Name="ModelID" ColumnName="ModelID" />
+                <ScalarProperty Name="StateNumber" ColumnName="StateNumber" />
+                <ScalarProperty Name="EquipmentID" ColumnName="EquipmentID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MEquipmentModels">
+            <EntityTypeMapping TypeName="TechAccountingDBModel.MEquipmentModels">
+              <MappingFragment StoreEntitySet="MEquipmentModels">
+                <ScalarProperty Name="TypeID" ColumnName="TypeID" />
+                <ScalarProperty Name="ModelName" ColumnName="ModelName" />
+                <ScalarProperty Name="ModelID" ColumnName="ModelID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MEquipmentStatuses">
+            <EntityTypeMapping TypeName="TechAccountingDBModel.MEquipmentStatuses">
+              <MappingFragment StoreEntitySet="MEquipmentStatuses">
+                <ScalarProperty Name="StatusName" ColumnName="StatusName" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MEquipmentTypes">
+            <EntityTypeMapping TypeName="TechAccountingDBModel.MEquipmentTypes">
+              <MappingFragment StoreEntitySet="MEquipmentTypes">
+                <ScalarProperty Name="TypeName" ColumnName="TypeName" />
+                <ScalarProperty Name="TypeID" ColumnName="TypeID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MFuelRecords">
+            <EntityTypeMapping TypeName="TechAccountingDBModel.MFuelRecords">
+              <MappingFragment StoreEntitySet="MFuelRecords">
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="OperatorID" ColumnName="OperatorID" />
+                <ScalarProperty Name="Cost" ColumnName="Cost" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="FuelTypeID" ColumnName="FuelTypeID" />
+                <ScalarProperty Name="FuelDate" ColumnName="FuelDate" />
+                <ScalarProperty Name="EquipmentID" ColumnName="EquipmentID" />
+                <ScalarProperty Name="FuelRecordID" ColumnName="FuelRecordID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MFuelTypes">
+            <EntityTypeMapping TypeName="TechAccountingDBModel.MFuelTypes">
+              <MappingFragment StoreEntitySet="MFuelTypes">
+                <ScalarProperty Name="FuelTypeName" ColumnName="FuelTypeName" />
+                <ScalarProperty Name="FuelTypeID" ColumnName="FuelTypeID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MMaintenance">
+            <EntityTypeMapping TypeName="TechAccountingDBModel.MMaintenance">
+              <MappingFragment StoreEntitySet="MMaintenance">
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="Cost" ColumnName="Cost" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="NextMaintenanceMileage" ColumnName="NextMaintenanceMileage" />
+                <ScalarProperty Name="NextMaintenanceHours" ColumnName="NextMaintenanceHours" />
+                <ScalarProperty Name="CurrentMileageAtMaintenance" ColumnName="CurrentMileageAtMaintenance" />
+                <ScalarProperty Name="CurrentHoursAtMaintenance" ColumnName="CurrentHoursAtMaintenance" />
+                <ScalarProperty Name="MaintenanceType" ColumnName="MaintenanceType" />
+                <ScalarProperty Name="MaintenanceDate" ColumnName="MaintenanceDate" />
+                <ScalarProperty Name="EquipmentID" ColumnName="EquipmentID" />
+                <ScalarProperty Name="MaintenanceID" ColumnName="MaintenanceID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MRepairs">
+            <EntityTypeMapping TypeName="TechAccountingDBModel.MRepairs">
+              <MappingFragment StoreEntitySet="MRepairs">
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="OperatorID" ColumnName="OperatorID" />
+                <ScalarProperty Name="Cost" ColumnName="Cost" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="RepairDate" ColumnName="RepairDate" />
+                <ScalarProperty Name="EquipmentID" ColumnName="EquipmentID" />
+                <ScalarProperty Name="RepairID" ColumnName="RepairID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MUsers">
+            <EntityTypeMapping TypeName="TechAccountingDBModel.MUsers">
+              <MappingFragment StoreEntitySet="MUsers">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Position" ColumnName="Position" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

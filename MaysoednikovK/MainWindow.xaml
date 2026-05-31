@@ -1,0 +1,104 @@
+﻿<Window x:Class="MaysoednikovK.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MaysoednikovK"
+        mc:Ignorable="d"
+         Title="Панель управления автопарком" Height="720" Width="1200" 
+        WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        Background="#1a1a1a" WindowStyle="None">
+
+    <Border CornerRadius="0" Background="#1a1a1a">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Верхняя панель -->
+            <Border Grid.Row="0" Background="#2d2d2d" BorderBrush="#f0b90b" BorderThickness="0,0,0,2">
+                <Grid Margin="15,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <Border Width="40" Height="40" CornerRadius="20" Background="#f0b90b" Margin="0,0,10,0">
+                            <TextBlock Text="🔧" FontSize="20" Foreground="#1a1a1a" 
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="TECH ACCOUNTING" FontSize="18" FontWeight="Bold" 
+                                   Foreground="#f0b90b" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="txtUserInfo" Grid.Column="1" 
+                               Text="Пользователь: admin (Администратор)" 
+                               Foreground="#cccccc" VerticalAlignment="Center" 
+                               HorizontalAlignment="Center" FontSize="14"/>
+
+                    <Button x:Name="btnMinimize" Grid.Column="2" Content="—" 
+                            Width="30" Height="30" Background="Transparent" 
+                            Foreground="#f0b90b" BorderThickness="1" BorderBrush="#f0b90b"
+                            Cursor="Hand" Margin="0,0,5,0" Click="btnMinimize_Click"/>
+
+                    <Button x:Name="btnLogout" Grid.Column="3" Content="✕" 
+                            Width="30" Height="30" Background="Transparent" 
+                            Foreground="#f0b90b" BorderThickness="1" BorderBrush="#f0b90b"
+                            Cursor="Hand" Click="btnLogout_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- Основная область -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Левое меню -->
+                <Border Grid.Column="0" Background="#2d2d2d" BorderBrush="#f0b90b" BorderThickness="0,0,1,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="15">
+
+                            <TextBlock Text="МЕНЮ" Foreground="#f0b90b" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                            <Button x:Name="btnDashboard" Content="ГЛАВНАЯ" 
+                                    Height="45" Margin="0,5" Background="Transparent" 
+                                    Foreground="#cccccc" BorderBrush="#f0b90b" BorderThickness="1"
+                                    Cursor="Hand" Click="btnDashboard_Click"/>
+
+                            <Button x:Name="btnTechnique" Content="ТЕХНИКА" 
+                                    Height="45" Margin="0,5" Background="Transparent" 
+                                    Foreground="#cccccc" BorderBrush="#f0b90b" BorderThickness="1"
+                                    Cursor="Hand" Click="btnTechnique_Click"/>
+
+                            <Button x:Name="btnRepairs" Content="РЕМОНТЫ" 
+                                    Height="45" Margin="0,5" Background="Transparent" 
+                                    Foreground="#cccccc" BorderBrush="#f0b90b" BorderThickness="1"
+                                    Cursor="Hand" Click="btnRepairs_Click"/>
+
+                            <Button x:Name="btnMaintenance" Content="ТЕХОБСЛУЖИВАНИЕ" 
+                                    Height="45" Margin="0,5" Background="Transparent" 
+                                    Foreground="#cccccc" BorderBrush="#f0b90b" BorderThickness="1"
+                                    Cursor="Hand" Click="btnMaintenance_Click"/>
+
+                            <Button x:Name="btnFuel" Content="ТОПЛИВО" 
+                                    Height="45" Margin="0,5" Background="Transparent" 
+                                    Foreground="#cccccc" BorderBrush="#f0b90b" BorderThickness="1"
+                                    Cursor="Hand" Click="btnFuel_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- Область контента - Frame для навигации по страницам -->
+                <Border Grid.Column="1" Background="#1a1a1a" Padding="20">
+                    <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Background="#1a1a1a"/>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d4597981a6b24a069112a6f61bde7271" Name="Diagram1" ZoomLevel="94">
+        <EntityTypeShape EntityType="TechAccountingDBModel.MEquipment" Width="1.5" PointX="9.875" PointY="13.25" />
+        <EntityTypeShape EntityType="TechAccountingDBModel.MEquipmentModels" Width="1.5" PointX="7.625" PointY="14.625" />
+        <EntityTypeShape EntityType="TechAccountingDBModel.MEquipmentStatuses" Width="1.5" PointX="7.625" PointY="11.75" />
+        <EntityTypeShape EntityType="TechAccountingDBModel.MEquipmentTypes" Width="1.5" PointX="5.375" PointY="14.75" />
+        <EntityTypeShape EntityType="TechAccountingDBModel.MFuelRecords" Width="1.5" PointX="12.125" PointY="12.125" />
+        <EntityTypeShape EntityType="TechAccountingDBModel.MFuelTypes" Width="1.5" PointX="9.875" PointY="10.75" />
+        <EntityTypeShape EntityType="TechAccountingDBModel.MMaintenance" Width="1.5" PointX="12.125" PointY="19.25" />
+        <EntityTypeShape EntityType="TechAccountingDBModel.MRepairs" Width="1.5" PointX="12.125" PointY="15.875" />
+        <EntityTypeShape EntityType="TechAccountingDBModel.MUsers" Width="1.5" PointX="15" PointY="13.25" />
+        <AssociationConnector Association="TechAccountingDBModel.FK__MEquipmen__Model__1BC821DD" />
+        <AssociationConnector Association="TechAccountingDBModel.FK__MEquipmen__Statu__208CD6FA" />
+        <AssociationConnector Association="TechAccountingDBModel.FK__MFuelReco__Equip__282DF8C2" />
+        <AssociationConnector Association="TechAccountingDBModel.FK__MMaintena__Equip__30C33EC3" />
+        <AssociationConnector Association="TechAccountingDBModel.FK__MRepairs__Equipm__2CF2ADDF" />
+        <AssociationConnector Association="TechAccountingDBModel.FK__MEquipmen__TypeI__151B244E" />
+        <AssociationConnector Association="TechAccountingDBModel.FK__MFuelReco__FuelT__29221CFB" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,66 @@
+﻿<Page x:Class="MaysoednikovK.Windows.Pages.FuelPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:MaysoednikovK.Windows.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="550" d:DesignWidth="800"
+       Title="Учет топлива" Background="#1a1a1a"
+      ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+    <StackPanel Margin="0,0,0,20">
+        <TextBlock Text="УЧЕТ РАСХОДА ТОПЛИВА" 
+                   FontSize="24" FontWeight="Bold" Foreground="White"
+                   Margin="0,0,0,20"/>
+
+        <Border Background="#2d2d2d" Height="130" CornerRadius="8"
+                BorderBrush="#f0b90b" BorderThickness="1" Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="⛽" FontSize="60" Foreground="#f0b90b" Margin="20"/>
+                <TextBlock Text="ЗАПРАВКИ ТЕХНИКИ" FontSize="24" Foreground="#f0b90b" 
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <Button x:Name="btnAddFuel" Content="+ ДОБАВИТЬ ЗАПРАВКУ" 
+                Width="200" Height="40" Margin="0,0,0,20"
+                HorizontalAlignment="Left" Background="#f0b90b" Foreground="#1a1a1a"
+                FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                Click="btnAddFuel_Click"/>
+
+        <DataGrid x:Name="dgFuel" AutoGenerateColumns="False" IsReadOnly="True"
+                  Height="400" Background="#2d2d2d" Foreground="White"
+                  BorderBrush="#f0b90b" RowBackground="#3d3d3d" 
+                  AlternatingRowBackground="#4d4d4d">
+
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#f0b90b"/>
+                    <Setter Property="Foreground" Value="#1a1a1a"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ДАТА" Binding="{Binding Date}" Width="100"/>
+                <DataGridTextColumn Header="ТЕХНИКА" Binding="{Binding Technique}" Width="250"/>
+                <DataGridTextColumn Header="ТИП" Binding="{Binding FuelType}" Width="80"/>
+                <DataGridTextColumn Header="ОБЪЕМ (Л)" Binding="{Binding Amount}" Width="100"/>
+                <DataGridTextColumn Header="СТОИМОСТЬ" Binding="{Binding Cost}" Width="130"/>
+                <DataGridTextColumn Header="ОПЕРАТОР" Binding="{Binding Operator}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Background="#2d2d2d" Padding="20" CornerRadius="8"
+                BorderBrush="#f0b90b" BorderThickness="1" Margin="0,20,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="ИТОГО ЗА МЕСЯЦ: " FontWeight="Bold" 
+                           Foreground="#f0b90b" FontSize="16" Margin="0,0,10,0"/>
+                <TextBlock x:Name="txtTotalAmount" Text="0 л" Foreground="White" FontSize="16" Margin="0,0,20,0"/>
+                <TextBlock Text="НА СУММУ: " FontWeight="Bold" 
+                           Foreground="#f0b90b" FontSize="16" Margin="0,0,10,0"/>
+                <TextBlock x:Name="txtTotalCost" Text="0 ₽" Foreground="White" FontSize="16"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Page>
